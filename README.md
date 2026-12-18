@@ -1,6 +1,6 @@
-# SPDCN
+# SPDCN: Strip-based Deformable Convolutional Network for Steel Surface Defect Segmentation
+<img width="1293" height="1083" alt="image" src="https://github.com/user-attachments/assets/c258ae35-3f46-4fc7-9108-5b063db12b8b" />
 
-A defect segmentation model based on a Strip-based Predictor for Deformable Convolutional Networks.
 
 ---
 Please Cite this :
