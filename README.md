@@ -3,6 +3,18 @@
 A defect segmentation model based on a Strip-based Predictor for Deformable Convolutional Networks.
 
 ---
+Please Cite this :
+```
+@misc{SPDCN2026,
+      title={SPDCN: Strip-based Deformable Convolutional Network for Steel Surface Defect Segmentation}, 
+      author={Zhongming Liu and Bingbing Jiang and Guangxin Wan and Xiang Zou},
+      year={2026},
+      eprint={2607.21456},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2607.21456}, 
+}
+```
 
 ## Environment Setup
 
