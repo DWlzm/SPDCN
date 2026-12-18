@@ -1,13 +1,13 @@
 """
-SPDCN 全局配置文件。
-所有超参数、数据集路径、训练策略等均在此处统一管理。
-使用时在 train.py 顶部 import 该模块即可。
+SPDCN global configuration file.
+All hyperparameters, dataset paths, training strategies, etc. are managed here.
+Simply import this module at the top of train.py.
 """
 
 import os
 
 # ---------------------------------------------------------------------------
-# 数据集根目录（修改此处适配你的实际数据位置）
+# Dataset root directory (modify to match your actual data location)
 # ---------------------------------------------------------------------------
 DATA_ROOT = "/root/My/spdcn/SPDCN/data"
 
@@ -19,15 +19,15 @@ DATASET_PATHS = {
 }
 
 # ---------------------------------------------------------------------------
-# 数据集默认配置
+# Dataset default configuration
 # ---------------------------------------------------------------------------
-# num_classes      : 分割类别数
-# image_size       : 图像尺寸 (H, W)
-# batch_size       : 批次大小（请根据显存调整）
-# train_subdir     : NEU 数据集专用，训练图像子目录
-# val_subdir       : NEU 数据集专用，验证/测试图像子目录
-# train_mask_subdir : NEU 数据集专用，训练掩膜子目录
-# val_mask_subdir  : NEU 数据集专用，验证/测试掩膜子目录
+# num_classes       : number of segmentation classes
+# image_size        : image size (H, W)
+# batch_size        : batch size (adjust according to GPU memory)
+# train_images_subdir : NEU dataset only, training image subdirectory
+# test_images_subdir  : NEU dataset only, test image subdirectory
+# train_masks_subdir  : NEU dataset only, training mask subdirectory
+# test_masks_subdir   : NEU dataset only, test mask subdirectory
 
 DATASET_DEFAULTS = {
     "neu": dict(
@@ -57,75 +57,75 @@ DATASET_DEFAULTS = {
 }
 
 # ---------------------------------------------------------------------------
-# 训练超参数
+# Training hyperparameters
 # ---------------------------------------------------------------------------
 EPOCHS              = 250
 INITIAL_LR          = 1e-3
 WEIGHT_DECAY        = 1e-4
-LR_FACTOR           = 0.8          # ReduceLROnPlateau 衰减因子
-LR_PATIENCE         = 10           # 学习率不下滑的耐心值
+LR_FACTOR           = 0.8          # ReduceLROnPlateau decay factor
+LR_PATIENCE         = 10           # Patience for learning rate plateau
 MIN_LR              = 1e-6
 MAX_GRAD_NORM       = 5.0
 EARLY_STOPPING_PATIENCE = 100
 SEED                = 42
 NUM_WORKERS         = 4
-SP_THRESHOLD        = 0.02         # 小连通域过滤阈值（比例）
-NO_AUGMENT          = False        # True = 禁用数据增强
+SP_THRESHOLD        = 0.02         # Small connected component filtering threshold (ratio)
+NO_AUGMENT          = False        # True = disable data augmentation
 
 # ---------------------------------------------------------------------------
-# 模型保存路径
+# Model save path
 # ---------------------------------------------------------------------------
 SAVE_DIR            = "./results/"
-LOG_FILE            = None          # None = 自动写入 SAVE_DIR/dataset/result.txt
+LOG_FILE            = None          # None = automatically write to SAVE_DIR/dataset/result.txt
 
 # ---------------------------------------------------------------------------
-# 可视化配置
+# Visualization configuration
 # ---------------------------------------------------------------------------
-VIS_ENABLED         = True          # 训练结束后是否生成测试集可视化
-VIS_MAX_SAMPLES     = 20            # 最多可视化多少张测试图
-# 可视化图片列数: 0=仅预测  1=原图+预测  2=原图+GT+预测
+VIS_ENABLED         = True          # Whether to generate test-set visualization after training
+VIS_MAX_SAMPLES     = 20            # Maximum number of test images to visualize
+# Number of columns in visualization image: 0=prediction only  1=original+prediction  2=original+GT+prediction
 VIS_COLS            = 2
 
 # ---------------------------------------------------------------------------
-# 数据集颜色映射 (BGR 格式)
+# Dataset color mapping (BGR format)
 # ---------------------------------------------------------------------------
-# 每个数据集一套独立的高对比度配色，便于论文可视化
-# 格式: {class_id: [B, G, R]}
+# Each dataset has its own high-contrast color scheme for paper visualization
+# Format: {class_id: [B, G, R]}
 DATASET_COLOR_MAP = {
     "neu": {
-        0: [0, 0, 0],        # 背景 - 黑色
-        1: [255, 0, 0],      # 夹渣 - 红色
-        2: [0, 255, 0],      # 斑块 - 绿色
-        3: [0, 0, 255],      # 划痕 - 蓝色
+        0: [0, 0, 0],        # Background - black
+        1: [255, 0, 0],      # Slag inclusion - red
+        2: [0, 255, 0],      # Patch - green
+        3: [0, 0, 255],      # Scratch - blue
     },
     "sd": {
-        0: [0, 0, 0],        # 背景 - 黑色
-        1: [255, 0, 0],      # Inclusion - 红色
-        2: [0, 255, 0],      # Patch - 绿色
-        3: [0, 0, 255],      # Scratch - 蓝色
+        0: [0, 0, 0],        # Background - black
+        1: [255, 0, 0],      # Inclusion - red
+        2: [0, 255, 0],      # Patch - green
+        3: [0, 0, 255],      # Scratch - blue
     },
     "magnetic": {
-        0: [0, 0, 0],          # 背景 - 黑色
-        1: [255, 0, 255],      # 气孔 - 粉紫色
-        2: [0, 255, 255],      # 破损 - 黄色
-        3: [255, 165, 0],      # 裂纹 - 橙色
-        4: [165, 0, 255],      # 磨损 - 紫色
-        5: [0, 255, 165],      # 不均匀 - 青绿色
+        0: [0, 0, 0],          # Background - black
+        1: [255, 0, 255],      # Blowhole - pink-purple
+        2: [0, 255, 255],      # Break - yellow
+        3: [255, 165, 0],      # Crack - orange
+        4: [165, 0, 255],      # Fray - purple
+        5: [0, 255, 165],      # Uneven - cyan-green
     },
     "severstal": {
-        0: [0, 0, 0],          # 背景 - 黑色
-        1: [255, 0, 0],        # 缺陷1 - 红色
-        2: [0, 255, 0],        # 缺陷2 - 绿色
-        3: [0, 0, 255],        # 缺陷3 - 蓝色
+        0: [0, 0, 0],          # Background - black
+        1: [255, 0, 0],        # Defect 1 - red
+        2: [0, 255, 0],        # Defect 2 - green
+        3: [0, 0, 255],        # Defect 3 - blue
     },
 }
 
 # ---------------------------------------------------------------------------
-# 数据集类别名称（图例用）
+# Dataset class names (for legend)
 # ---------------------------------------------------------------------------
 DATASET_CLASS_NAMES = {
-    "neu":       ["背景", "夹渣", "斑块", "划痕"],
-    "sd":        ["背景", "Inclusion", "Patch", "Scratch"],
-    "magnetic":  ["背景", "气孔", "破损", "裂纹", "磨损", "不均匀"],
-    "severstal": ["背景", "缺陷1", "缺陷2", "缺陷3"],
+    "neu":       ["Background", "Slag inclusion", "Patch", "Scratch"],
+    "sd":        ["Background", "Inclusion", "Patch", "Scratch"],
+    "magnetic":  ["Background", "Blowhole", "Break", "Crack", "Fray", "Uneven"],
+    "severstal": ["Background", "Defect 1", "Defect 2", "Defect 3"],
 }
